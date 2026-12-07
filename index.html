@@ -4879,5 +4879,118 @@ if(TRIAL){G('trialBar').hidden=false;G('haveCode').hidden=false;G('haveCode').on
   requestAnimationFrame(draw)}
 })();
 </script>
+<style id="luxCss">
+/* test.lelongbidgroup.com only (Jay 8/12/2026): "mudah digunakan untuk semua peringkat umur dan nampak exclusive". A PRIVATE CLIENT
+   layer over the page, last in the document so it wins: ivory and deep navy with champagne gold, a serif for titles and figures,
+   larger text and buttons, calm surfaces, no neon, no grid, no blinking. CSS only: no markup, id or script changes, so every view
+   (Free, Premium, VIP, agent) works as before. Delete this block to go back. Claude builds; Codex reviews the look and makes images. */
+:root,:root[data-theme="light"]{--bg:#f7f4ee;--surface:#ffffff;--fg:#121c27;--muted:#465260;--line:#e5ddcd;--accent:#0f2136;--accent-fg:#ffffff;
+ --gold:#b8913a;--gold-fg:#16120a;--prem:#7d5f1c;--prem-bg:#faf4e4;--neon:#b8913a;--neon2:#8f6d22;--neon3:#2f7a50;
+ --glass:rgba(255,255,255,.94);--glow:0 1px 2px rgba(18,28,39,.05),0 10px 28px rgba(18,28,39,.07);
+ --lux-gold:linear-gradient(135deg,#e9d39a 0%,#c9a24f 45%,#b08a36 100%);--lux-ink:linear-gradient(140deg,#0f2136 0%,#17314f 60%,#0f2136 100%);
+ --lux-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;--display:var(--lux-serif)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1016;--surface:#141b24;--fg:#eef1f4;--muted:#b6bfca;--line:#2a3440;
+ --accent:#dcc07a;--accent-fg:#15110a;--gold:#dcc07a;--prem:#e2c983;--prem-bg:#2a2414;--neon:#dcc07a;--neon2:#c9a24f;--neon3:#7fcf9c;
+ --glass:rgba(20,27,36,.94);--glow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b1016;--surface:#141b24;--fg:#eef1f4;--muted:#b6bfca;--line:#2a3440;--accent:#dcc07a;--accent-fg:#15110a;
+ --gold:#dcc07a;--prem:#e2c983;--prem-bg:#2a2414;--neon:#dcc07a;--neon2:#c9a24f;--neon3:#7fcf9c;--glass:rgba(20,27,36,.94);
+ --glow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.35)}
+
+/* calm background: no grid, no moving glow, no particle net */
+body::before{animation:none!important;background:radial-gradient(90vmax 50vmax at 50% -18%,rgba(201,162,79,.10),transparent 62%)!important}
+#agNet{display:none!important}
+#agProg{height:2px;background:var(--lux-gold);box-shadow:none}
+#agBoot{background:#0b1016;color:#e9dcb8}#agBoot .core{border-color:rgba(220,192,122,.25);border-top-color:#dcc07a;border-right-color:#b8913a;box-shadow:none}
+#agBoot .bar{background:rgba(220,192,122,.18)}#agBoot .bar i{background:var(--lux-gold)}
+.ag-rv,.ag-rv.ag-in{opacity:1!important;transform:none!important}   /* everything shows at once: nothing fades in while an older reader scrolls */
+
+/* titles: one calm serif, no moving colours */
+.hd h1{font-family:var(--lux-serif);font-weight:700;letter-spacing:0;background:none!important;-webkit-background-clip:border-box;background-clip:border-box;
+ color:var(--fg)!important;-webkit-text-fill-color:currentColor;animation:none!important;font-size:clamp(1.45rem,4.6vw,2.1rem);line-height:1.15}
+.eyebrow{color:var(--prem)!important;letter-spacing:.2em;font-size:max(12px,.74rem)}
+
+/* the AI line and badge: kept, made quiet (no typing cursor, no glitch, no neon) */
+.ag-status{font:600 max(13px,.84rem)/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;background:var(--surface);border:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ag-status::after,.ag-t::after{display:none!important}
+.ag-dot{background:var(--gold);animation:none!important;box-shadow:0 0 0 3px rgba(201,162,79,.18)}
+.ag-k{color:var(--prem);letter-spacing:.08em}
+.ai-tag{filter:none!important;animation:none!important}
+.ai-in{background:transparent!important;clip-path:none!important;border:1px solid var(--gold);border-radius:999px;padding:6px 14px!important;
+ font:700 max(11px,.7rem)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.16em!important}
+.ai-in::before,.ai-in::after,.ai-txt::before,.ai-txt::after,.ai-cur{display:none!important}
+.ai-txt{background:none!important;color:var(--prem)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;animation:none!important;max-width:none!important}
+.ai-chip{stroke:var(--gold)!important;filter:none!important;animation:none!important}
+
+/* the help button: a gold ring instead of the spinning rainbow */
+.at-i-halo,.at-i-orbit{display:none!important}
+.at-i-ring{background:var(--lux-gold)!important;filter:none!important;animation:none!important}
+.at-i-core{background:var(--lux-ink)!important;box-shadow:none!important}.at-i-core::after{display:none}
+.at-i-core svg{filter:none!important;animation:none!important}
+.at-i-lbl{font-size:max(14px,.9rem)!important;color:var(--fg)}
+
+/* surfaces */
+.stat,.card,.sub,.vbox,.trial-bar,.sheet,.mdl{border-color:var(--line)}
+.stat{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--glow);border-radius:16px}
+button.stat:hover,button.stat:focus-visible{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),var(--glow);transform:none}
+.stat b,.stat .n,.stat strong{font-family:var(--lux-serif);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.card{border-radius:18px;box-shadow:var(--glow)}
+.card:hover{box-shadow:0 0 0 1px rgba(184,145,58,.55),0 14px 34px rgba(18,28,39,.10)}
+.card .hero::after{display:none}
+.card .price{font-variant-numeric:tabular-nums;color:var(--fg)}
+.card.v2 .kindt{color:var(--prem);font-size:max(12.5px,.8rem);letter-spacing:.08em}
+.card .addr{font-weight:700;line-height:1.35}
+.hchip.gold{background:var(--lux-gold);color:#16120a;font-weight:800}
+.btn:hover{border-color:var(--gold);box-shadow:0 0 0 1px rgba(184,145,58,.4)}
+.top{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.top input,#q{border-color:var(--line)!important;min-height:48px}
+.top input:focus,#q:focus{box-shadow:0 0 0 3px rgba(184,145,58,.28)}
+.dock{background:var(--glass);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(18,28,39,.08)}
+.sheet,.mdl{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* the contact card: deep navy with a fine gold edge */
+.sub2{background:var(--lux-ink)!important;box-shadow:0 0 0 1px rgba(220,192,122,.45),0 14px 32px rgba(15,33,54,.22)!important;color:#fff}
+.sub2::before{display:none}
+.sub2 .sub-av{background:var(--lux-gold);color:#16120a;font-family:var(--lux-serif);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 0 4px rgba(201,162,79,.55)}
+.sub2 .sub-k{color:#e9d39a;letter-spacing:.16em;font-size:max(12px,.74rem)}
+.sub2 .sub-name{font-family:var(--lux-serif);letter-spacing:.01em}
+
+/* access buttons: gold for "ask", navy for "I have a code"; text at reading size */
+.trial-bar{background:var(--prem-bg);border:1px solid rgba(184,145,58,.45)}
+#trialCta,.trial-bar a.btn.reqbtn{background:var(--lux-gold)!important;color:#16120a!important;border:0!important;font-size:max(15px,.95rem)!important;font-weight:800;min-height:50px}
+#haveCode{background:var(--lux-ink)!important;font-size:max(15px,.95rem)!important;min-height:50px;box-shadow:0 0 0 1px rgba(220,192,122,.55)}
+#haveCode::after{animation:none!important;display:none}
+#haveCode .key{fill:#e9d39a;filter:none}
+
+/* text an older reader can read: nothing important under 12-13px */
+.free-tag,.tier-tag{font-size:max(12px,.74rem)!important}
+.upd,.hero-note,.lt-lock{font-size:max(13px,.85rem)!important}
+.hero-cap{font-size:max(12px,.75rem)!important}
+.card.v2 .pl,.lt-bmv,.when,.cyl{font-size:max(13.5px,.88rem)}
+.consent{font-size:max(13px,.85rem)!important;line-height:1.45}
+.consent .btn{min-height:44px}
+.btn,.detbtn,.wa-unit,.calbtn,.st-btn,.favbtn,.qf-btn{min-height:46px}
+.count-label{font-size:max(13px,.82rem)}
+
+/* keyboard focus that everyone can see */
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold)!important;outline-offset:2px}
+
+/* the code screen: navy and gold, private rather than sci-fi */
+.gate{background:radial-gradient(80vmax 60vmax at 50% -10%,rgba(201,162,79,.18),transparent 60%),#0b1016!important}
+.gate::before{display:none}
+.gate .box{background:rgba(20,27,36,.96)!important;color:#eef1f4;border:1px solid rgba(220,192,122,.45)!important;box-shadow:0 24px 60px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gate .box::before{content:"PRIVATE CLIENT ACCESS";color:#dcc07a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.24em}
+.gate .box h1,.gate .box h2{font-family:var(--lux-serif)}
+.gate .box .gate-agree,.gate .box p{color:#c3cbd5}
+.gate .box .lnk{color:#e9d39a}
+.gate .box button[type=submit],.gate .box .btn.primary{background:var(--lux-gold)!important;color:#16120a!important;box-shadow:none!important;min-height:50px;font-weight:800}
+
+.gate .box input{border-color:#c9a24f!important;box-shadow:0 0 0 3px rgba(201,162,79,.22)!important}
+
+/* the sticky search bar on a phone: the language and dark-mode buttons fit beside the search box (the moon was cut off at 390px) */
+.top.stuck .tlx{max-width:200px}
+@media (max-width:480px){html:not(.agv) .hd h1,.hd h1{font-size:1.22rem;line-height:1.15}.top .tlx .top-lang button{min-width:40px;padding:0 6px}.top .tlx #themeTop{min-width:44px;padding:0}}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
 </body>
 </html>
